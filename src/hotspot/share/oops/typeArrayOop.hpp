@@ -45,6 +45,7 @@ namespace TypeToBT {
   template<> inline BasicType to_basic_type<jdouble>()  { return T_DOUBLE;  }
 };
 
+// 基本类型
 class typeArrayOopDesc : public arrayOopDesc {
 private:
   template <typename T>

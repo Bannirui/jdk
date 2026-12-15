@@ -68,6 +68,7 @@ class ObjectMonitor;
 class JavaThread;
 class outputStream;
 
+// 用1个字大小记录信息 64位
 class markWord {
  private:
   uintptr_t _value;

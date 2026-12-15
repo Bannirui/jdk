@@ -31,6 +31,7 @@
 // An instanceOop is an instance of a Java Class
 // Evaluating "new HashTable()" will create an instanceOop.
 
+// 普通类
 class instanceOopDesc : public oopDesc {
  public:
   // aligned header size.

@@ -49,7 +49,7 @@ class FilteringClosure;
 class PSPromotionManager;
 class ParCompactionManager;
 
-// 占16字节 开启压缩指针时占12字节
+// header=mark+klass 占16字节
 class oopDesc {
   friend class VMStructs;
   friend class JVMCIVMStructs;
@@ -57,7 +57,7 @@ class oopDesc {
   // 占8字节
   volatile markWord _mark;
   union _metadata {
-    // 占8字节 在压缩指针的情况下占4字节
+    // 占8字节
     Klass*      _klass;
     narrowKlass _compressed_klass;
   } _metadata;
