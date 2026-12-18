@@ -39,6 +39,7 @@ inline Handle::Handle(Thread* thread, oop obj) {
   if (obj == nullptr) {
     _handle = nullptr;
   } else {
+    // Handle被分配在本地线程的HandleArea中 在GC的时候只需要扫描每个线程的HandleArea就能找到所有的Handle 进而找到所有引用的活跃对象
     _handle = thread->handle_area()->allocate_handle(obj);
   }
 }

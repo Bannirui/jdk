@@ -64,9 +64,11 @@ class Thread;
 
 class Handle {
  private:
+  // 对oop的封装
   oop* _handle;
 
  protected:
+  // 拿到封装的oop
   oop     obj() const                            { return _handle == nullptr ? (oop)nullptr : *_handle; }
   oop     non_null_obj() const                   { assert(_handle != nullptr, "resolving null handle"); return *_handle; }
 
@@ -76,6 +78,7 @@ class Handle {
   inline Handle(Thread* thread, oop obj);
 
   // General access
+  // 重载运算符获取oop
   oop     operator () () const                   { return obj(); }
   oop     operator -> () const                   { return non_null_obj(); }
 
@@ -184,6 +187,7 @@ class HandleArea: public Arena {
   int _handle_mark_nesting;
   int _no_handle_mark_nesting;
 #endif
+  // 链表指针
   HandleArea* _prev;          // link to outer (older) area
  public:
   // Constructor

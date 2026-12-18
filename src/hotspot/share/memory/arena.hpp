@@ -42,7 +42,9 @@
 class Chunk: CHeapObj<mtChunk> {
 
  private:
+  // chunk的组织形式的链表 指向下一个节点
   Chunk*       _next;     // Next Chunk in list
+  // 当前chunk的大小
   const size_t _len;      // Size of this Chunk
  public:
   void* operator new(size_t size, AllocFailType alloc_failmode, size_t length) throw();
@@ -94,8 +96,11 @@ protected:
 
   MEMFLAGS    _flags;           // Memory tracking flags
 
+  // 一个HandleArea管理着多个chunk 这些chunk用链表组织 first指向第一个chunk
   Chunk *_first;                // First chunk
+  // 当前正在使用的chunk
   Chunk *_chunk;                // current chunk
+  // 每个chunk内部内存区域用两个指针标识边界 hwm表示当前chunk数据区可分配的地址 max表示当前chunk数据区的末尾
   char *_hwm, *_max;            // High water mark and max in current chunk
   // Get a new Chunk of at least size x
   void* grow(size_t x, AllocFailType alloc_failmode = AllocFailStrategy::EXIT_OOM);
